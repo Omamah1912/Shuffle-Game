@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Shuffle Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+    <section id="page-1" class="page landing">
+        <h1 class="title">Shuffle Game</h1>
+        <ul class="rules">
+            <li>Flip two cards to complete a famous phrase.</li>
+            <li>Matched halves move to the left panel.</li>
+            <li>Unmatched flip back after 3s.</li>
+            <li>Match all 15 pairs! Good luck!</li>
+        </ul>
+        <button id="play-btn" class="play-btn">Play Game →</button>
+    </section>
+
+
+    <section id="page-2" class="page game hidden">
+        <div class="container">
+            <aside class="matched-panel">
+                <h2>Matched</h2>
+                <div id="matched-cards" class="matched-cards"></div>
+                <button id="exit-btn" class="exit-btn">Exit Game</button>
+            </aside>
+
+            <main class="board-panel">
+                <div id="game-board" class="board"></div>
+            </main>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

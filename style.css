@@ -1,0 +1,199 @@
+/* root palette */
+:root {
+    --tea-green: #CAED88;
+    --tea-green-text: blue;
+    --ebony: #56694F;
+    --ebony-text: #FFFDD0;
+    --chestnut: #963F2E;
+    --chestnut-text: orange;
+    --aztec-gold: #CD9B85;
+    --aztec-gold-text: yellow;
+    --khaki: #EDE490;
+    --khaki-text: #5C4033;
+}
+
+/* reset & base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.hidden {
+    display: none;
+}
+
+.page {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Landing Page */
+.landing {
+    background: url("images/background.jpg") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+    .landing .title {
+        font-size: 3rem;
+        text-decoration: underline;
+        margin-bottom: 1rem;
+    }
+
+    .landing .rules {
+        list-style: disc;
+        text-align: left;
+        max-width: 400px;
+        margin: 0 auto 2rem;
+        line-height: 1.5;
+        color: rgba(255,255,255,0.9);
+    }
+
+.play-btn {
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+    .play-btn:hover {
+        transform: scale(1.05);
+    }
+
+/* Game Page Layout */
+.game .container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    background: url("images/background.jpg") center/cover no-repeat;
+}
+
+/* Matched panel (15%) */
+.matched-panel {
+    flex: 0 0 15%;
+    background: turquoise;
+    padding: 10px;
+    overflow-y: auto;
+    border-right: 3px solid #333;
+    position: relative;
+}
+
+    .matched-panel h2 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+.matched-cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 5px;
+}
+
+.matched-card {
+    background: #fff;
+    border: 2px solid #333;
+    text-align: center;
+    font-size: 12px;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.exit-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #000;
+    color: #fff;
+    padding: 6px 10px;
+    border: none;
+    cursor: pointer;
+}
+
+    .exit-btn:hover {
+        background: #333;
+    }
+
+/* Board panel (85%) */
+.board-panel {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(10,1fr);
+    gap: 10px;
+    justify-items: center;
+    /* 6 rows * 10 columns = 60 slots if needed; we use 30 cards */
+}
+
+/* Card Flip Styles */
+.card {
+    perspective: 1000px;
+    width: 80px;
+    height: 120px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .6s;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border: 2px solid #333;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    font-size: 12px;
+}
+
+.card-front {
+    background-size: cover;
+    background-position: center;
+    color: #fff; /* number text */
+}
+
+.card-back {
+    background: #fff;
+    color: #000;
+    transform: rotateY(180deg);
+}
+/* Fade transition */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.fade-in {
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
